@@ -1,0 +1,25 @@
+http:
+  addr: "127.0.0.1:8080" # HTTP 服务监听地址
+
+mysql:
+  enabled: false # 是否初始化
+  addr: "127.0.0.1:3306"
+  user: ""
+  password: ""
+  database: "" # 启用前先创建这个数据库
+  max_open_conns: 10 # mysql连接上限
+  max_idle_conns: 5 # 最多空闲连接
+
+redis:
+  enabled: false # 是否初始化
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0 # Redis 逻辑库编号
+  max_active_conns: 100 # 客户端连接总量上限
+
+log:
+  level: "info"             # info、warn、error 都会输出
+  filename: "logs/app.log"  # 相对于 GoLand 运行配置的「工作目录」
+  max_size_mb: 20            # 单个日志文件达到约 20 MB 时轮转
+  max_backups: 5            # 最多保留 5 个轮转后的文件
+  max_age_days: 7           # 轮转文件的保留天数
